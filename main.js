@@ -94,13 +94,21 @@ function actualizarURL(clave, valor) {
   history.replaceState(null, '', u);
 }
 
+// Volver a renderizar reemplaza todo el DOM: conservamos la posición de lectura y devolvemos
+// el foco sin que el navegador desplace la página (el encabezado es sticky y focus() lo "acerca").
+function renderEnSuLugar() {
+  const y = scrollY;
+  render();
+  scrollTo({ top: y, behavior: 'instant' });
+}
+
 function cambiarIdioma(lang) {
   if (lang === estado.lang) return;
   estado.lang = lang;
   guardarIdioma(lang);
   actualizarURL('lang', lang === estado.cfg.idiomas[0] ? '' : lang);
-  render();
-  app.querySelector(`[data-idioma="${lang}"]`)?.focus();
+  renderEnSuLugar();
+  app.querySelector(`[data-idioma="${lang}"]`)?.focus({ preventScroll: true });
 }
 
 function cambiarRubro(clave) {
@@ -108,7 +116,8 @@ function cambiarRubro(clave) {
   estado.lang = elegirIdioma(estado.cfg.idiomas);
   actualizarURL('rubro', clave === rubroPorDefecto ? '' : clave);
   render();
-  app.querySelector('#demo-rubro')?.focus();
+  scrollTo({ top: 0, behavior: 'instant' }); // otro negocio: se empieza a leer desde arriba
+  app.querySelector('#demo-rubro')?.focus({ preventScroll: true });
 }
 
 async function iniciar() {

@@ -63,5 +63,5 @@ export function montar(el, d, { t, ui }) {
     if (e.key === 'ArrowLeft') mostrar(actual - 1);
     if (e.key === 'ArrowRight') mostrar(actual + 1);
   });
-  visor.addEventListener('close', () => origen?.focus());
+  visor.addEventListener('close', () => origen?.focus({ preventScroll: true }));
 }

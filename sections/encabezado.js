@@ -54,11 +54,11 @@ export function montar(el, _d, ctx) {
   toggle?.addEventListener('click', () => {
     const abierto = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!abierto));
-    if (!abierto) lista.querySelector('a')?.focus();
+    if (!abierto) lista.querySelector('a')?.focus({ preventScroll: true });
   });
   lista?.addEventListener('click', (e) => { if (e.target.closest('a')) cerrar(); });
   el.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { cerrar(); toggle.focus(); }
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { cerrar(); toggle.focus({ preventScroll: true }); }
   });
   el.querySelectorAll('[data-idioma]').forEach((b) =>
     b.addEventListener('click', () => ctx.cambiarIdioma(b.dataset.idioma)),
