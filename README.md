@@ -38,10 +38,14 @@ Ninguno de los dos problemas ocurre en los hostings de producción.
 
 | Rubro | Clave | Estilo |
 |---|---|---|
-| Barbería "Navaja & Roble" | `barberia` | oscuro, Oswald, filetes dobles, hero a sangre |
-| Peluquería canina "Pelusa Spa Canino" | `canina` | claro, Fredoka, formas suaves, hero en "blob" |
-| Taller mecánico "Torque Sur" | `taller` | industrial, Barlow Condensed, cinta de seguridad, solo ES, formulario por correo |
-| Pastelería "Dulce Almendra" | `pasteleria` | cálido, Fraunces, festones, encargos con 2 días de anticipación |
+| Barbería "Navaja & Roble" | `barberia` | verde botella y latón, Big Shoulders Display + Archivo, precios en pizarra de letras |
+| Peluquería canina "Pelusa Spa Canino" | `canina` | azul de tina y amarillo pelota, Shantell Sans + Atkinson Hyperlegible, servicios en placas de collar |
+| Taller mecánico "Torque Sur" | `taller` | grafito y azul overol, Encode Sans Expanded, valores en orden de trabajo, solo ES, formulario por correo |
+| Pastelería "Dulce Almendra" | `pasteleria` | pistacho y cacao, Bagel Fat One + Lexend, carta con borde de blonda, encargos con 2 días de anticipación |
+
+Cada preset tiene un solo elemento protagonista (la presentación de sus servicios, `datos.presentacion`:
+`pizarra`, `placas`, `orden`, `carta` o `tarjetas`) y el resto se mantiene sobrio. Para un cliente nuevo,
+elige la presentación que venga del mundo de su rubro.
 
 Hay tres formas de cambiarlo:
 
