@@ -1,0 +1,5 @@
+# Archivos que no se publican en Vercel (solo sirven para desarrollar)
+.tmp
+servidor.py
+README.md
+.editorconfig

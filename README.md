@@ -100,6 +100,8 @@ interactividad (menú, formulario, galería). Si cambias la config, vuelve a exp
 
 Lo que se publica es la carpeta completa (puedes omitir `.tmp/`, `config/_plantilla.js` y los presets que no uses).
 
+- **Vercel** (configurado en este repo): en <https://vercel.com/new> elige *Import Git Repository* y selecciona el repo. Deja *Framework Preset: Other*, sin *Build Command* ni *Output Directory* (es HTML estático) y pulsa *Deploy*. Cada `git push` a `main` vuelve a publicar solo. `vercel.json` agrega cabeceras de seguridad y caché de 7 días para `assets/`, y `.vercelignore` deja fuera los archivos de desarrollo.
+
 - **Netlify Drop:** entra a <https://app.netlify.com/drop> y arrastra la carpeta. Te da una URL al instante; luego puedes conectar un dominio propio.
 - **Cloudflare Pages:** *Workers & Pages → Create → Pages → Upload assets*, sube la carpeta y sin comando de build.
 - **GitHub Pages:** sube el repo a GitHub, *Settings → Pages → Deploy from branch → main / (root)*. El archivo `.nojekyll` ya está incluido para que GitHub no ignore archivos.
