@@ -20,7 +20,7 @@ export function render(_d, ctx) {
   const reserva = ctx.secciones.find((s) => s.tipo === 'reserva');
   const cta = cfg.encabezado?.boton
     ? boton(cfg.encabezado.boton, ctx, 'btn--chico')
-    : reserva ? boton({ texto: ui.menuSecciones.reserva, href: `#${reserva.id}`, icono: 'calendario' }, ctx, 'btn--chico') : '';
+    : reserva ? boton({ texto: reserva.menu || ui.menuSecciones.reserva, href: `#${reserva.id}`, icono: 'calendario' }, ctx, 'btn--chico') : '';
 
   return `<header class="encabezado">
     <div class="contenedor encabezado__fila">

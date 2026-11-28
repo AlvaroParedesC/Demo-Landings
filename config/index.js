@@ -4,6 +4,9 @@
 
 export const rubros = {
   barberia: { etiqueta: { es: 'Barbería', en: 'Barbershop' }, cargar: () => import('./barberia.js') },
+  canina: { etiqueta: { es: 'Peluquería canina', en: 'Dog grooming' }, cargar: () => import('./canina.js') },
+  taller: { etiqueta: { es: 'Taller mecánico', en: 'Auto repair' }, cargar: () => import('./taller.js') },
+  pasteleria: { etiqueta: { es: 'Pastelería', en: 'Pastry shop' }, cargar: () => import('./pasteleria.js') },
 };
 
 export const rubroPorDefecto = 'barberia';
