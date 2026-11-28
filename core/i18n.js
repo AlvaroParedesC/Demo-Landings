@@ -59,7 +59,6 @@ export const UI = {
     demoFranja: 'Sitio de demostración — negocio ficticio.',
     demoCta: '¿Quieres uno para tu negocio?',
     demoSelector: 'Ver otro rubro',
-    demoMensaje: 'Hola Alvaro, vi tu demo de landing page y me interesa una para mi negocio.',
   },
   en: {
     saltar: 'Skip to content',
@@ -118,7 +117,6 @@ export const UI = {
     demoFranja: 'Demo website — fictional business.',
     demoCta: 'Want one for your business?',
     demoSelector: 'See another business type',
-    demoMensaje: 'Hi Alvaro, I saw your landing page demo and I want one for my business.',
   },
 };
 

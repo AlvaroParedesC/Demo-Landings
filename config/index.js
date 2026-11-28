@@ -12,4 +12,10 @@ export const rubros = {
 export const rubroPorDefecto = 'barberia';
 
 // Contacto del desarrollador para la franja "¿Quieres uno para tu negocio?" (solo modo demo).
-export const contactoDemo = { whatsapp: '+5699453050' };
+export const contactoDemo = {
+  whatsapp: '+5699453050',
+  mensaje: {
+    es: 'Hola Alvaro, vi tu demo de landing page y me interesa una para mi negocio.',
+    en: 'Hi Alvaro, I saw your landing page demo and I want one for my business.',
+  },
+};

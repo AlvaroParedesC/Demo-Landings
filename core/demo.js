@@ -3,9 +3,9 @@
 import { esc, enlaceWhatsApp } from './util.js';
 import { icono } from './iconos.js';
 
-export function franja({ ui }, contacto) {
+export function franja({ ui, t }, contacto) {
   return `<div class="demo-franja" role="note">
-    <p>${esc(ui.demoFranja)} <a href="${esc(enlaceWhatsApp(contacto.whatsapp, ui.demoMensaje))}" target="_blank" rel="noopener">${esc(ui.demoCta)}</a></p>
+    <p>${esc(ui.demoFranja)} <a href="${esc(enlaceWhatsApp(contacto.whatsapp, t(contacto.mensaje)))}" target="_blank" rel="noopener">${esc(ui.demoCta)}</a></p>
   </div>`;
 }
 
