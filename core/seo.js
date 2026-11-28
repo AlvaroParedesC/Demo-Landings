@@ -44,7 +44,7 @@ export function aplicarSEO(cfg, { t, lang }) {
   meta('name', 'description', descripcion);
   meta('name', 'robots', seo.noindex ? 'noindex, nofollow' : '');
   link('canonical', n.url || '');
-  if (seo.favicon) link('icon', seo.favicon);
+  if (seo.favicon) { link('icon', seo.favicon); document.head.querySelector('link[rel="icon"]').dataset.propio = '1'; }
 
   meta('property', 'og:type', 'website');
   meta('property', 'og:title', titulo);

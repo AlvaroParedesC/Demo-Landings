@@ -307,9 +307,9 @@ input[type="date"] { -webkit-appearance: none; appearance: none; }
 
 /* ---------- 10. Equipo ---------- */
 .grilla--equipo { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
-@media (min-width: 48em) { .grilla--equipo { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 48em) { .grilla--equipo { grid-template-columns: repeat(4, 1fr); } .persona__foto { width: 8.5rem; } }
 .persona { text-align: center; }
-.persona__foto { width: min(9rem, 100%); aspect-ratio: 1; margin: 0 auto 1rem; border-radius: 50%; object-fit: cover; }
+.persona__foto { width: min(6.5rem, 100%); aspect-ratio: 1; margin: 0 auto 1rem; border-radius: 50%; object-fit: cover; }
 .persona__monograma {
   display: grid; place-items: center; font-family: var(--f-titulo); font-weight: var(--peso-titulo);
   font-size: 2rem; background: var(--c-secundario); color: var(--c-sobre-secundario);

@@ -28,7 +28,8 @@ export function reglasAgenda(cfg) {
     ahora,
     bloque: a.bloqueMin || 30,
     margen: a.margenMin ?? 60,
-    min: ahora.iso,
+    minDias: a.anticipacionMinDias || 0,
+    min: sumarDias(ahora.iso, a.anticipacionMinDias || 0),
     max: sumarDias(ahora.iso, a.anticipacionDias || 30),
     rangos: (iso) => {
       if ((a.diasCerrados || []).includes(iso)) return [];
@@ -162,7 +163,7 @@ export function montar(el, d, ctx) {
     else if (c.tipo === 'telefono' && !telefonoValido(v)) err = ui.errTelefono;
     else if (c.tipo === 'email' && !RE_EMAIL.test(v)) err = ui.errEmail;
     else if (c.tipo === 'fecha') {
-      if (v < ag.min) err = ui.errFechaPasada;
+      if (v < ag.min) err = ag.minDias ? plantilla(ui.errFechaMin, { n: ag.minDias }) : ui.errFechaPasada;
       else if (v > ag.max) err = plantilla(ui.errFechaLejana, { n: ag.anticipacionDias || 30 });
       else if (!ag.rangos(v).length) err = ui.errFechaCerrada;
     } else if (c.min && v.length < c.min) err = plantilla(ui.errMin, { n: c.min });

@@ -1,3 +1,5 @@
+import { icono } from './iconos.js';
+
 // Aplica config.tema como variables CSS sobre <html> y avisa en consola
 // si alguna combinación de colores no cumple el contraste WCAG AA (4.5:1).
 
@@ -66,6 +68,7 @@ export function aplicarTema(tema = {}) {
   raiz.style.colorScheme = oscuro ? 'dark' : 'light';
 
   upsertMeta('theme-color', c.fondo);
+  faviconDesdeTema(tema.iconoMarca || 'brillo', c);
   cargarFuentes(tema.fuentes?.googleFonts);
   revisarContraste(c);
 }
@@ -106,4 +109,13 @@ function revisarContraste(c) {
   if (malos.length) {
     console.warn('[tema] Contraste bajo WCAG AA (mínimo 4.5:1):', malos.map(([n, r]) => `${n} → ${r.toFixed(2)}`).join(' · '));
   }
+}
+
+/** Favicon SVG generado con el ícono de marca y los colores del tema (si no hay uno propio). */
+function faviconDesdeTema(nombre, c) {
+  const l = document.head.querySelector('link[rel="icon"]');
+  if (l?.dataset.propio) return;
+  const trazo = icono(nombre).replace(/^<svg[^>]*>|<\/svg>$/g, '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="${c.primario}"/><g transform="translate(4 4)" fill="none" stroke="${c.sobrePrimario}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${trazo}</g></svg>`;
+  if (l) l.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
