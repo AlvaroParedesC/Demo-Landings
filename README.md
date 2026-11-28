@@ -101,6 +101,7 @@ interactividad (menú, formulario, galería). Si cambias la config, vuelve a exp
 Lo que se publica es la carpeta completa (puedes omitir `.tmp/`, `config/_plantilla.js` y los presets que no uses).
 
 - **Vercel** (configurado en este repo): en <https://vercel.com/new> elige *Import Git Repository* y selecciona el repo. Deja *Framework Preset: Other*, sin *Build Command* ni *Output Directory* (es HTML estático) y pulsa *Deploy*. Cada `git push` a `main` vuelve a publicar solo. `vercel.json` agrega cabeceras de seguridad y caché de 7 días para `assets/`, y `.vercelignore` deja fuera los archivos de desarrollo.
+  - **Analítica:** en el proyecto de Vercel ve a *Analytics → Enable*. El sitio ya carga el script (`core/analitica.js`, sin npm) solo cuando está publicado; en `localhost` no hace nada. Se desactiva con `analitica = { vercel: false }` en `config/index.js`.
 
 - **Netlify Drop:** entra a <https://app.netlify.com/drop> y arrastra la carpeta. Te da una URL al instante; luego puedes conectar un dominio propio.
 - **Cloudflare Pages:** *Workers & Pages → Create → Pages → Upload assets*, sube la carpeta y sin comando de build.

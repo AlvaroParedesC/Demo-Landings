@@ -1,6 +1,7 @@
 // Motor de la landing: carga la config del rubro, aplica tema + SEO + idioma
 // y renderiza las secciones activas en el orden definido en config.secciones.
-import { rubros, rubroPorDefecto, contactoDemo } from './config/index.js';
+import { rubros, rubroPorDefecto, contactoDemo, analitica } from './config/index.js';
+import { iniciarAnalitica } from './core/analitica.js';
 import { UI, elegirIdioma, guardarIdioma, crearTraductor } from './core/i18n.js';
 import { aplicarTema } from './core/tema.js';
 import { aplicarSEO } from './core/seo.js';
@@ -127,6 +128,7 @@ async function iniciar() {
   estado.lang = elegirIdioma(estado.cfg.idiomas);
   render({ prerenderizado: Boolean(pre) && preClave === estado.clave && preLang === estado.lang });
   app.removeAttribute('aria-busy');
+  iniciarAnalitica(analitica);
   if (params.has('exportar')) (await import('./core/exportar.js')).exportar(estado);
 }
 

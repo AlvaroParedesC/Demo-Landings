@@ -16,6 +16,10 @@ export const rubros = {
 
 export const rubroPorDefecto = 'barberia';
 
+// Vercel Web Analytics (visitas y páginas vistas, sin cookies). Actívalo también en el
+// dashboard de Vercel: proyecto → Analytics → Enable. Pon false para desactivarlo.
+export const analitica = { vercel: true };
+
 // Contacto del desarrollador para la franja "¿Quieres uno para tu negocio?" (solo modo demo).
 export const contactoDemo = {
   whatsapp: '+5699453050',
