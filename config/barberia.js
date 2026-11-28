@@ -20,23 +20,23 @@ export default {
   tema: {
     estilo: 'oscuro',
     colores: {
-      primario: '#D4954A', // latón
-      sobrePrimario: '#15120F',
-      secundario: '#9E3B33', // burdeo (solo como fondo, no como texto)
-      sobreSecundario: '#FFFFFF',
-      fondo: '#15120F',
-      texto: '#F2EAE0',
-      textoSuave: '#BDB2A3',
+      primario: '#C9A45C', // latón
+      sobrePrimario: '#17332D',
+      secundario: '#7A2430', // burdeo (solo como fondo)
+      sobreSecundario: '#EFE6D2',
+      fondo: '#17332D', // verde botella, como el cuero de los sillones antiguos
+      superficie: '#1D3B34',
+      texto: '#EFE6D2',
+      textoSuave: '#C2BBA8',
     },
     fuentes: {
-      titulo: "'Oswald', 'Arial Narrow', sans-serif",
-      cuerpo: "'Source Sans 3', system-ui, sans-serif",
-      googleFonts: 'family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600;700',
+      titulo: "'Big Shoulders Display', 'Arial Narrow', sans-serif",
+      cuerpo: "'Archivo', system-ui, sans-serif",
+      googleFonts: 'family=Big+Shoulders+Display:wght@600;800&family=Archivo:wght@400;600;700',
     },
-    pesoTitulo: 600,
+    pesoTitulo: 800,
     trackingTitulo: '0.01em',
     radio: '4px',
-    decoracion: 'lineas',
     tarjetas: 'borde',
     titulos: 'mayusculas',
     iconoMarca: 'navaja',
@@ -75,7 +75,6 @@ export default {
       tipo: 'hero',
       datos: {
         variante: 'cubre',
-        rotulo: { es: 'Barbería · Providencia', en: 'Barbershop · Providencia' },
         titulo: { es: 'Corte, barba y conversación', en: 'Cuts, beards and good talk' },
         subtitulo: {
           es: 'Tijera, máquina y navaja como se hace de verdad. Reserva tu hora y llega directo al sillón.',
@@ -91,18 +90,14 @@ export default {
           { texto: { es: 'Reservar hora', en: 'Book now' }, href: '#reserva', icono: 'calendario' },
           { texto: { es: 'Ver precios', en: 'See prices' }, href: '#servicios', icono: false },
         ],
-        destacados: [
-          { es: 'Toalla caliente incluida', en: 'Hot towel included' },
-          { es: 'Pago con tarjeta', en: 'Cards accepted' },
-          { es: 'A pasos del metro', en: 'Near the subway' },
-        ],
       },
     },
     {
       tipo: 'servicios',
+      menu: { es: 'Precios', en: 'Prices' },
       datos: {
-        rotulo: { es: 'Servicios', en: 'Services' },
-        titulo: { es: 'Lo que hacemos', en: 'What we do' },
+        presentacion: 'pizarra',
+        titulo: { es: 'Precios', en: 'Prices' },
         intro: { es: 'Precios de referencia. El valor final depende del largo y del trabajo.', en: 'Reference prices. Final price depends on length and work.' },
         items: [
           { icono: 'tijeras', nombre: { es: 'Corte clásico', en: 'Classic cut' }, descripcion: { es: 'Tijera y máquina, lavado y peinado con producto.', en: 'Scissors and clippers, wash and styling.' }, precioDesde: 14000, duracionMin: 45 },
@@ -117,8 +112,7 @@ export default {
     {
       tipo: 'galeria',
       datos: {
-        rotulo: { es: 'El local', en: 'The shop' },
-        titulo: { es: 'Pasa a ver', en: 'Come on in' },
+        titulo: { es: 'El local', en: 'The shop' },
         imagenes: [
           { src: 'assets/barberia/sillones.webp', grande: 'assets/barberia/sillones-grande.webp', ancho: 560, alto: 560, destacada: true, alt: { es: 'Sillones de barbero tapizados frente a espejos iluminados', en: 'Upholstered barber chairs in front of lit mirrors' } },
           { src: 'assets/barberia/tijeras.webp', grande: 'assets/barberia/tijeras-grande.webp', ancho: 560, alto: 560, alt: { es: 'Barbero entresacando el pelo con tijera y peine', en: 'Barber thinning hair with shears and comb' } },
@@ -131,8 +125,7 @@ export default {
     {
       tipo: 'equipo',
       datos: {
-        rotulo: { es: 'Equipo', en: 'Team' },
-        titulo: { es: 'Manos con oficio', en: 'Skilled hands' },
+        titulo: { es: 'Quién te corta', en: 'Your barbers' },
         personas: [
           { nombre: 'Tomás Ejemplar', rol: { es: 'Barbero fundador', en: 'Founding barber' }, bio: { es: '15 años detrás del sillón.', en: '15 years behind the chair.' } },
           { nombre: 'Rocío Modelo', rol: { es: 'Especialista en fade', en: 'Fade specialist' }, bio: { es: 'Degradados limpios y diseños.', en: 'Clean fades and designs.' } },
@@ -144,8 +137,7 @@ export default {
     {
       tipo: 'testimonios',
       datos: {
-        rotulo: { es: 'Opiniones', en: 'Reviews' },
-        titulo: { es: 'Lo que dicen', en: 'What people say' },
+        titulo: { es: 'Opiniones de clientes', en: 'Customer reviews' },
         items: [
           { estrellas: 5, autor: 'Cliente de ejemplo', detalle: { es: 'Corte + barba', en: 'Cut + beard' }, texto: { es: 'Llegué a la hora y me atendieron al tiro. El afeitado con toalla caliente vale cada peso.', en: 'Showed up on time and got seated right away. The hot-towel shave is worth every peso.' } },
           { estrellas: 5, autor: 'Clienta de ejemplo', detalle: { es: 'Corte infantil', en: 'Kids cut' }, texto: { es: 'Mi hijo odiaba cortarse el pelo. Acá salió feliz y con un corte impecable.', en: 'My son hated haircuts. He left happy with a perfect cut.' } },
@@ -157,8 +149,7 @@ export default {
       tipo: 'reserva',
       id: 'reserva',
       datos: {
-        rotulo: { es: 'Reserva', en: 'Booking' },
-        titulo: { es: 'Agenda tu hora', en: 'Book your slot' },
+        titulo: { es: 'Reserva tu hora', en: 'Book a time' },
         intro: { es: 'Completa el formulario y se abrirá WhatsApp con tu mensaje listo. Te confirmamos en minutos.', en: 'Fill in the form and WhatsApp will open with your message ready. We confirm within minutes.' },
         salida: 'whatsapp',
         boton: { es: 'Reservar por WhatsApp', en: 'Book via WhatsApp' },
@@ -177,8 +168,7 @@ export default {
     {
       tipo: 'horario',
       datos: {
-        rotulo: { es: 'Visítanos', en: 'Visit us' },
-        titulo: { es: 'Horario y ubicación', en: 'Hours & location' },
+        titulo: { es: 'Horario y dirección', en: 'Hours and address' },
         nota: { es: 'Festivos: cerrado el 25 de diciembre y el 1 de enero.', en: 'Holidays: closed Dec 25 and Jan 1.' },
         mapa: { consulta: 'Providencia, Santiago, Chile' },
       },
@@ -186,8 +176,7 @@ export default {
     {
       tipo: 'faq',
       datos: {
-        rotulo: { es: 'Dudas', en: 'FAQ' },
-        titulo: { es: 'Preguntas frecuentes', en: 'Frequently asked questions' },
+        titulo: { es: 'Antes de venir', en: 'Before you come' },
         items: [
           { pregunta: { es: '¿Atienden sin reserva?', en: 'Do you take walk-ins?' }, respuesta: { es: 'Sí, si hay un sillón libre. Con reserva te aseguras la hora.', en: 'Yes, if a chair is free. Booking guarantees your slot.' } },
           { pregunta: { es: '¿Qué medios de pago aceptan?', en: 'What payment methods do you accept?' }, respuesta: { es: 'Efectivo, débito, crédito y transferencia.', en: 'Cash, debit, credit card and bank transfer.' } },
@@ -199,7 +188,7 @@ export default {
     {
       tipo: 'cta',
       datos: {
-        titulo: { es: '¿Toca corte esta semana?', en: 'Due for a cut this week?' },
+        titulo: { es: '¿Necesitas corte esta semana?', en: 'Need a cut this week?' },
         texto: { es: 'Escríbenos y te buscamos un hueco hoy mismo.', en: 'Message us and we will find you a slot today.' },
         botones: [
           { texto: { es: 'Escribir por WhatsApp', en: 'Message on WhatsApp' }, accion: 'whatsapp', mensaje: { es: 'Hola, quiero una hora para esta semana.', en: 'Hi, I would like a slot this week.' } },

@@ -21,26 +21,25 @@ export default {
   tema: {
     estilo: 'claro',
     colores: {
-      primario: '#FACC15', // amarillo seguridad (solo como fondo, con texto oscuro encima)
-      sobrePrimario: '#111827',
-      secundario: '#1E3A5F', // azul acero (se usa como color de acento para texto)
-      sobreSecundario: '#FFFFFF',
-      fondo: '#F3F4F6',
-      superficie: '#FFFFFF',
-      texto: '#111827',
-      textoSuave: '#4B5563',
+      primario: '#1F4E79', // azul overol
+      sobrePrimario: '#FFFFFF',
+      secundario: '#F2C200', // amarillo señal (solo como fondo, con texto grafito)
+      sobreSecundario: '#1E2A32',
+      fondo: '#ECEEEA',
+      superficie: '#F7F8F5',
+      texto: '#1E2A32', // grafito
+      textoSuave: '#4D5A62',
     },
     fuentes: {
-      titulo: "'Barlow Condensed', 'Arial Narrow', sans-serif",
-      cuerpo: "'Barlow', system-ui, sans-serif",
-      googleFonts: 'family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700',
+      titulo: "'Encode Sans Expanded', 'Arial', sans-serif",
+      cuerpo: "'Encode Sans', system-ui, sans-serif",
+      googleFonts: 'family=Encode+Sans+Expanded:wght@600;800&family=Encode+Sans:wght@400;600;700',
     },
-    pesoTitulo: 700,
-    trackingTitulo: '0.005em',
-    radio: '2px',
-    decoracion: 'franjas',
-    tarjetas: 'solido',
-    titulos: 'mayusculas',
+    pesoTitulo: 800,
+    trackingTitulo: '-0.02em',
+    radio: '3px',
+    tarjetas: 'borde',
+    titulos: 'normal',
     iconoMarca: 'llave',
   },
 
@@ -74,9 +73,8 @@ export default {
       tipo: 'hero',
       datos: {
         variante: 'dividido',
-        rotulo: 'Taller mecánico · San Miguel',
-        titulo: 'Tu auto en buenas manos, sin sorpresas en la cuenta',
-        subtitulo: 'Diagnosticamos, te mandamos fotos y un presupuesto por escrito. Recién con tu OK empezamos a trabajar.',
+        titulo: 'Te mandamos el presupuesto antes de empezar',
+        subtitulo: 'Revisamos el auto, te enviamos fotos de lo que encontramos y el valor por escrito. Trabajamos solo con tu aprobación.',
         imagen: {
           src: 'assets/taller/hero.webp',
           srcset: 'assets/taller/hero-800.webp 800w, assets/taller/hero.webp 1400w',
@@ -87,14 +85,15 @@ export default {
           { texto: 'Pedir presupuesto', href: '#reserva', icono: 'diagnostico' },
           { texto: 'Llamar ahora', accion: 'llamar' },
         ],
-        destacados: ['Garantía de 6 meses', 'Presupuesto sin costo', 'Fotos del trabajo'],
       },
     },
     {
       tipo: 'servicios',
+      menu: 'Valores',
       datos: {
-        rotulo: 'Servicios',
-        titulo: 'Qué reparamos',
+        presentacion: 'orden',
+        orden: { titulo: 'Orden de trabajo', columnas: ['Trabajo', 'Tiempo', 'Mano de obra'], sello: 'Presupuesto sin costo' },
+        titulo: 'Trabajos y valores',
         intro: 'Valores de mano de obra referenciales para autos livianos. Los repuestos se cotizan aparte.',
         items: [
           { icono: 'aceite', nombre: 'Mantención por kilometraje', descripcion: 'Cambio de aceite y filtros, revisión de 30 puntos.', precioDesde: 35000, duracionMin: 90 },
@@ -110,8 +109,7 @@ export default {
     {
       tipo: 'galeria',
       datos: {
-        rotulo: 'El taller',
-        titulo: 'Así trabajamos',
+        titulo: 'El taller',
         imagenes: [
           { src: 'assets/taller/manos.webp', grande: 'assets/taller/manos-grande.webp', ancho: 560, alto: 560, destacada: true, alt: 'Manos con grasa ajustando una pieza del motor con una llave' },
           { src: 'assets/taller/llaves.webp', grande: 'assets/taller/llaves-grande.webp', ancho: 560, alto: 560, alt: 'Caja de herramientas con llaves de distintos tamaños' },
@@ -124,8 +122,7 @@ export default {
     {
       tipo: 'equipo',
       datos: {
-        rotulo: 'Equipo',
-        titulo: 'Quién mete las manos',
+        titulo: 'Mecánicos',
         personas: [
           { nombre: 'Hernán Ficticio', rol: 'Jefe de taller', bio: '20 años en mecánica liviana.' },
           { nombre: 'Daniela Supuesta', rol: 'Diagnóstico y eléctrico', bio: 'Técnico en electromecánica automotriz.' },
@@ -136,8 +133,7 @@ export default {
     {
       tipo: 'testimonios',
       datos: {
-        rotulo: 'Opiniones',
-        titulo: 'Clientes que vuelven',
+        titulo: 'Opiniones',
         items: [
           { estrellas: 5, autor: 'Cliente de ejemplo', detalle: 'Sedán 2015', texto: 'Me mandaron fotos de las pastillas gastadas antes de cambiarlas. Así da gusto.' },
           { estrellas: 5, autor: 'Clienta de ejemplo', detalle: 'City car 2019', texto: 'Pasé la revisión técnica a la primera después de la pre revisión.' },
@@ -150,8 +146,7 @@ export default {
       id: 'reserva',
       menu: 'Presupuesto',
       datos: {
-        rotulo: 'Presupuesto',
-        titulo: 'Pide tu presupuesto',
+        titulo: 'Pide un presupuesto',
         intro: 'Cuéntanos qué le pasa al auto. Se abrirá tu correo con la solicitud lista para enviar y te respondemos el mismo día hábil.',
         salida: 'mailto',
         asunto: 'Solicitud de presupuesto desde la web',
@@ -173,7 +168,6 @@ export default {
     {
       tipo: 'horario',
       datos: {
-        rotulo: 'Ubicación',
         titulo: 'Horario y cómo llegar',
         nota: 'Recepción de vehículos hasta 1 hora antes del cierre.',
         mapa: { consulta: 'San Miguel, Santiago, Chile' },
@@ -182,8 +176,7 @@ export default {
     {
       tipo: 'faq',
       datos: {
-        rotulo: 'Dudas',
-        titulo: 'Preguntas frecuentes',
+        titulo: 'Sobre el servicio',
         items: [
           { pregunta: '¿El diagnóstico tiene costo?', respuesta: 'El escáner cuesta $20.000 y se descuenta si haces el trabajo con nosotros.' },
           { pregunta: '¿Puedo llevar mis propios repuestos?', respuesta: 'Sí, pero en ese caso la garantía cubre solo la mano de obra.' },

@@ -73,8 +73,7 @@ export default {
     pesoTitulo: 600,                          // grosor de los títulos
     trackingTitulo: '-0.01em',                // espaciado de letras de los títulos
     radio: '10px',                            // radio de bordes (tarjetas, botones, imágenes)
-    decoracion: 'ninguna',                    // 'lineas' | 'burbujas' | 'franjas' | 'ondas' | 'ninguna'
-    tarjetas: 'borde',                        // 'borde' | 'sombra' | 'solido'
+    tarjetas: 'borde',                        // 'borde' | 'sombra' | 'solido' (formularios y horario)
     titulos: 'normal',                        // 'normal' | 'mayusculas'
     iconoMarca: 'brillo',                     // ícono del logo y favicon si no hay logo (ver core/iconos.js)
   },
@@ -120,14 +119,14 @@ export default {
   //  Si una sección no tiene contenido, tampoco se muestra.
   //  Campos comunes: tipo (obligatorio), id (ancla, por defecto = tipo),
   //  activo, menu (texto en el menú; false para no listarla).
-  //  En casi todas: datos.rotulo (texto pequeño sobre el título), datos.titulo, datos.intro.
+  //  En casi todas: datos.titulo y datos.intro. Existe datos.rotulo (texto pequeño sobre el
+//  título), pero úsalo solo si aporta información: un rótulo sobre cada título se ve a plantilla.
   // ---------------------------------------------------------------------------
   secciones: [
     {
       tipo: 'hero',
       datos: {
         variante: 'dividido',                 // 'cubre' (foto a sangre) | 'dividido' (texto + foto) | 'centrado'
-        rotulo: 'Rubro · Comuna',
         titulo: 'La promesa principal en pocas palabras',
         subtitulo: 'Una o dos frases que expliquen por qué elegirlos.',
         imagen: {
@@ -142,14 +141,18 @@ export default {
           { texto: 'Reservar', href: '#reserva', icono: 'calendario' },
           { texto: 'Escríbenos', accion: 'whatsapp', mensaje: 'Hola, tengo una consulta.' },
         ],
-        destacados: ['Beneficio 1', 'Beneficio 2', 'Beneficio 3'], // opcional: lista con ✓
       },
     },
     {
       tipo: 'servicios',
       datos: {
-        rotulo: 'Servicios',
-        titulo: 'Lo que hacemos',
+        // Cómo se muestran los servicios. Elige la que venga del mundo del rubro:
+        //   'tarjetas' (genérica) · 'pizarra' (tablero de letras: barberías, cafés)
+        //   'placas' (placas de collar: mascotas) · 'orden' (orden de trabajo: talleres, técnicos)
+        //   'carta' (carta impresa con blonda: pastelerías, panaderías)
+        presentacion: 'tarjetas',
+        // orden: { titulo: 'Orden de trabajo', columnas: ['Trabajo', 'Tiempo', 'Valor'], sello: 'Presupuesto sin costo' },
+        titulo: 'Servicios y precios',
         intro: 'Bajada opcional.',
         items: [
           // precio: valor fijo · precioDesde: muestra "desde $X" · ambos opcionales (CLP, sin puntos)
@@ -163,7 +166,6 @@ export default {
     {
       tipo: 'galeria',
       datos: {
-        rotulo: 'Galería',
         titulo: 'Nuestro trabajo',
         imagenes: [
           // src: miniatura cuadrada (~560×560) · grande: versión para el visor (~1200 px de ancho)

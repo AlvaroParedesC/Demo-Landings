@@ -20,24 +20,23 @@ export default {
   tema: {
     estilo: 'claro',
     colores: {
-      primario: '#A23B55', // frambuesa
+      primario: '#A3324F', // frambuesa
       sobrePrimario: '#FFFFFF',
-      secundario: '#5F6F3A', // pistacho
-      sobreSecundario: '#FFFFFF',
-      fondo: '#FDF4F1',
-      superficie: '#F8E7E1',
-      texto: '#3B2420',
-      textoSuave: '#6E5650',
+      secundario: '#C9A27E', // almendra (bordes y detalles)
+      sobreSecundario: '#3A2418',
+      fondo: '#E8EFE3', // pistacho
+      superficie: '#DCE6D5',
+      texto: '#3A2418', // cacao
+      textoSuave: '#5E4A3F',
     },
     fuentes: {
-      titulo: "'Fraunces', Georgia, serif",
-      cuerpo: "'DM Sans', system-ui, sans-serif",
-      googleFonts: 'family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700',
+      titulo: "'Bagel Fat One', 'Arial Rounded MT Bold', sans-serif",
+      cuerpo: "'Lexend', system-ui, sans-serif",
+      googleFonts: 'family=Bagel+Fat+One&family=Lexend:wght@400;600',
     },
-    pesoTitulo: 500,
-    trackingTitulo: '-0.02em',
-    radio: '14px',
-    decoracion: 'ondas',
+    pesoTitulo: 400,
+    trackingTitulo: '0',
+    radio: '16px',
     tarjetas: 'borde',
     titulos: 'normal',
     iconoMarca: 'cupcake',
@@ -76,8 +75,7 @@ export default {
       tipo: 'hero',
       datos: {
         variante: 'centrado',
-        rotulo: { es: 'Pastelería artesanal · La Reina', en: 'Artisan pastry · La Reina' },
-        titulo: { es: 'Tortas que se recuerdan', en: 'Cakes people remember' },
+        titulo: { es: 'Tortas por encargo y pastelería del día', en: 'Custom cakes and fresh pastries' },
         subtitulo: {
           es: 'Mantequilla de verdad, fruta de temporada y cero premezclas. Encarga tu torta o pasa por un café con croissant.',
           en: 'Real butter, seasonal fruit and no mixes. Order your cake or drop by for coffee and a croissant.',
@@ -98,8 +96,8 @@ export default {
       tipo: 'servicios',
       menu: { es: 'Carta', en: 'Menu' },
       datos: {
-        rotulo: { es: 'La carta', en: 'The menu' },
-        titulo: { es: 'Del horno a tu mesa', en: 'From our oven to your table' },
+        presentacion: 'carta',
+        titulo: { es: 'La carta', en: 'The menu' },
         intro: { es: 'Las tortas son por encargo. Lo demás lo encuentras en vitrina hasta agotar stock.', en: 'Cakes are made to order. Everything else is in the display case while it lasts.' },
         items: [
           { icono: 'torta', nombre: { es: 'Torta de frambuesa', en: 'Raspberry cake' }, descripcion: { es: 'Bizcocho de almendra, crema pastelera y frambuesas frescas.', en: 'Almond sponge, pastry cream and fresh raspberries.' }, precioDesde: 28000, destacado: true },
@@ -115,8 +113,7 @@ export default {
     {
       tipo: 'galeria',
       datos: {
-        rotulo: { es: 'Vitrina', en: 'Display' },
-        titulo: { es: 'Recién salido del horno', en: 'Fresh out of the oven' },
+        titulo: { es: 'Hoy en vitrina', en: 'In the display today' },
         imagenes: [
           { src: 'assets/pasteleria/vitrina.webp', grande: 'assets/pasteleria/vitrina-grande.webp', ancho: 560, alto: 560, destacada: true, alt: { es: 'Mesón con pasteles, cruffins de chocolate y queque espolvoreado', en: 'Counter with pastries, chocolate cruffins and a dusted cake' } },
           { src: 'assets/pasteleria/croissants.webp', grande: 'assets/pasteleria/croissants-grande.webp', ancho: 560, alto: 560, alt: { es: 'Bandeja de croissants dorados', en: 'Tray of golden croissants' } },
@@ -129,8 +126,7 @@ export default {
     {
       tipo: 'equipo',
       datos: {
-        rotulo: { es: 'Quiénes somos', en: 'About us' },
-        titulo: { es: 'Las manos detrás del horno', en: 'The hands behind the oven' },
+        titulo: { es: 'Quiénes hornean', en: 'Who bakes' },
         personas: [
           { nombre: 'Isidora Inventada', rol: { es: 'Pastelera y fundadora', en: 'Pastry chef & founder' } },
           { nombre: 'Benjamín Ficción', rol: { es: 'Panadero', en: 'Baker' } },
@@ -141,8 +137,7 @@ export default {
     {
       tipo: 'testimonios',
       datos: {
-        rotulo: { es: 'Opiniones', en: 'Reviews' },
-        titulo: { es: 'Dicho con la boca llena', en: 'Said with a full mouth' },
+        titulo: { es: 'Opiniones', en: 'Reviews' },
         items: [
           { estrellas: 5, autor: 'Clienta de ejemplo', detalle: { es: 'Torta de cumpleaños', en: 'Birthday cake' }, texto: { es: 'La torta de frambuesa fue lo primero que se acabó en el cumpleaños.', en: 'The raspberry cake was the first thing gone at the party.' } },
           { estrellas: 5, autor: 'Cliente de ejemplo', detalle: { es: 'Desayuno', en: 'Breakfast' }, texto: { es: 'El mejor croissant que he probado en Santiago, y no exagero.', en: 'The best croissant I have had in Santiago, no exaggeration.' } },
@@ -155,7 +150,6 @@ export default {
       id: 'reserva',
       menu: { es: 'Encargos', en: 'Orders' },
       datos: {
-        rotulo: { es: 'Encargos', en: 'Orders' },
         titulo: { es: 'Encarga tu torta', en: 'Order your cake' },
         intro: { es: 'Encargos con al menos 2 días de anticipación. Te confirmamos por WhatsApp con el valor final y el abono.', en: 'Orders need at least 2 days notice. We confirm the final price and deposit on WhatsApp.' },
         salida: 'whatsapp',
@@ -179,8 +173,7 @@ export default {
     {
       tipo: 'horario',
       datos: {
-        rotulo: { es: 'Visítanos', en: 'Visit us' },
-        titulo: { es: 'Horario y ubicación', en: 'Hours & location' },
+        titulo: { es: 'Horario y dirección', en: 'Hours and address' },
         nota: { es: 'Domingo solo vitrina, sin retiro de encargos grandes.', en: 'Sundays: display case only, no large order pickups.' },
         mapa: { consulta: 'La Reina, Santiago, Chile' },
       },
@@ -188,8 +181,7 @@ export default {
     {
       tipo: 'faq',
       datos: {
-        rotulo: { es: 'Dudas', en: 'FAQ' },
-        titulo: { es: 'Preguntas frecuentes', en: 'Frequently asked questions' },
+        titulo: { es: 'Sobre los encargos', en: 'About orders' },
         items: [
           { pregunta: { es: '¿Con cuánta anticipación debo encargar?', en: 'How far ahead should I order?' }, respuesta: { es: 'Mínimo 2 días. Para eventos y mesas dulces, idealmente 2 semanas.', en: 'At least 2 days. For events and dessert tables, ideally 2 weeks.' } },
           { pregunta: { es: '¿Hacen despacho?', en: 'Do you deliver?' }, respuesta: { es: 'Sí, en La Reina, Ñuñoa y Providencia con costo según distancia.', en: 'Yes, in La Reina, Ñuñoa and Providencia, priced by distance.' } },

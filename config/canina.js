@@ -20,24 +20,24 @@ export default {
   tema: {
     estilo: 'claro',
     colores: {
-      primario: '#C2410C', // coral quemado
+      primario: '#0D6680', // azul de tina
       sobrePrimario: '#FFFFFF',
-      secundario: '#0F766E', // teal
-      sobreSecundario: '#FFFFFF',
-      fondo: '#FFF8F0',
-      texto: '#2B2340',
-      textoSuave: '#5E5670',
+      secundario: '#DCE775', // amarillo pelota de tenis (solo como fondo)
+      sobreSecundario: '#16283D',
+      fondo: '#F3F7F7',
+      superficie: '#E6EFF0',
+      texto: '#16283D',
+      textoSuave: '#46586B',
     },
     fuentes: {
-      titulo: "'Fredoka', 'Trebuchet MS', sans-serif",
-      cuerpo: "'Nunito', system-ui, sans-serif",
-      googleFonts: 'family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700',
+      titulo: "'Shantell Sans', 'Comic Sans MS', sans-serif",
+      cuerpo: "'Atkinson Hyperlegible', system-ui, sans-serif",
+      googleFonts: 'family=Shantell+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700',
     },
-    pesoTitulo: 600,
-    trackingTitulo: '0',
-    radio: '22px',
-    decoracion: 'burbujas',
-    tarjetas: 'sombra',
+    pesoTitulo: 700,
+    trackingTitulo: '-0.01em',
+    radio: '18px',
+    tarjetas: 'borde',
     titulos: 'normal',
     iconoMarca: 'huella',
   },
@@ -75,7 +75,6 @@ export default {
       tipo: 'hero',
       datos: {
         variante: 'dividido',
-        rotulo: { es: 'Peluquería canina en Ñuñoa', en: 'Dog grooming in Ñuñoa' },
         titulo: { es: 'Sale limpio, peinado y feliz', en: 'Clean, fluffy and happy' },
         subtitulo: {
           es: 'Bañamos y cortamos con calma, de a un perro a la vez. Sin jaulas, sin secadores ruidosos y con premio al final.',
@@ -92,18 +91,13 @@ export default {
           { texto: { es: 'Agendar baño', en: 'Book a bath' }, href: '#reserva', icono: 'calendario' },
           { texto: { es: 'Escríbenos', en: 'Message us' }, accion: 'whatsapp', mensaje: { es: 'Hola, tengo una consulta sobre mi perro.', en: 'Hi, I have a question about my dog.' } },
         ],
-        destacados: [
-          { es: 'Productos hipoalergénicos', en: 'Hypoallergenic products' },
-          { es: 'Un perro a la vez', en: 'One dog at a time' },
-          { es: 'Retiro a domicilio', en: 'Home pickup' },
-        ],
       },
     },
     {
       tipo: 'servicios',
       datos: {
-        rotulo: { es: 'Servicios', en: 'Services' },
-        titulo: { es: 'Un spa a su medida', en: 'A spa that fits them' },
+        presentacion: 'placas',
+        titulo: { es: 'Servicios y precios', en: 'Services and prices' },
         intro: { es: 'El precio final depende del tamaño y del estado del pelaje. Te lo confirmamos antes de empezar.', en: 'Final price depends on size and coat condition. We confirm it before we start.' },
         items: [
           { icono: 'banera', nombre: { es: 'Baño completo', en: 'Full bath' }, descripcion: { es: 'Shampoo según pelaje, secado suave, oídos y perfume.', en: 'Coat-specific shampoo, gentle dry, ears and fragrance.' }, precioDesde: 15000, duracionMin: 60 },
@@ -118,8 +112,7 @@ export default {
     {
       tipo: 'galeria',
       datos: {
-        rotulo: { es: 'Clientes peludos', en: 'Furry clients' },
-        titulo: { es: 'Antes de irse a casa', en: 'Before heading home' },
+        titulo: { es: 'Clientes de la semana', en: 'This week’s clients' },
         imagenes: [
           { src: 'assets/canina/corte.webp', grande: 'assets/canina/corte-grande.webp', ancho: 560, alto: 560, alt: { es: 'Perro blanco pequeño mientras le recortan el pelo con tijera', en: 'Small white dog getting a scissor trim' } },
           { src: 'assets/canina/amigos.webp', grande: 'assets/canina/amigos-grande.webp', ancho: 560, alto: 560, alt: { es: 'Dos perros sentados frente a flores amarillas', en: 'Two dogs sitting in front of yellow flowers' } },
@@ -139,8 +132,7 @@ export default {
     {
       tipo: 'testimonios',
       datos: {
-        rotulo: { es: 'Opiniones', en: 'Reviews' },
-        titulo: { es: 'Colas que se mueven', en: 'Wagging tails' },
+        titulo: { es: 'Lo que cuentan sus dueños', en: 'What owners say' },
         items: [
           { estrellas: 5, autor: 'Dueña de ejemplo', detalle: { es: 'Poodle toy', en: 'Toy poodle' }, texto: { es: 'Mi perrita es miedosa y volvió tranquila. Me mandaron fotos durante el baño.', en: 'My dog is anxious and came back calm. They sent me photos during the bath.' } },
           { estrellas: 5, autor: 'Dueño de ejemplo', detalle: { es: 'Golden retriever', en: 'Golden retriever' }, texto: { es: 'El deslanado es otro nivel. Por fin no hay pelos en el sillón.', en: 'The de-shedding is next level. Finally no hair on the couch.' } },
@@ -152,8 +144,7 @@ export default {
       tipo: 'reserva',
       id: 'reserva',
       datos: {
-        rotulo: { es: 'Agenda', en: 'Booking' },
-        titulo: { es: 'Reserva su hora', en: 'Book their slot' },
+        titulo: { es: 'Agenda un baño', en: 'Book a bath' },
         intro: { es: 'Cuéntanos de tu perro y te confirmamos por WhatsApp el precio y la hora.', en: 'Tell us about your dog and we will confirm price and time on WhatsApp.' },
         salida: 'whatsapp',
         boton: { es: 'Enviar por WhatsApp', en: 'Send via WhatsApp' },
@@ -180,8 +171,7 @@ export default {
     {
       tipo: 'horario',
       datos: {
-        rotulo: { es: 'Dónde estamos', en: 'Where we are' },
-        titulo: { es: 'Horario y ubicación', en: 'Hours & location' },
+        titulo: { es: 'Horario y dirección', en: 'Hours and address' },
         nota: { es: 'Cerramos a la hora de almuerzo para que los perros también descansen.', en: 'We close at lunchtime so the dogs can rest too.' },
         mapa: { consulta: 'Ñuñoa, Santiago, Chile' },
       },
@@ -189,8 +179,7 @@ export default {
     {
       tipo: 'faq',
       datos: {
-        rotulo: { es: 'Dudas', en: 'FAQ' },
-        titulo: { es: 'Preguntas frecuentes', en: 'Frequently asked questions' },
+        titulo: { es: 'Antes de traerlo', en: 'Before you bring them' },
         abrirPrimera: true,
         items: [
           { pregunta: { es: '¿Cuánto se demora?', en: 'How long does it take?' }, respuesta: { es: 'Entre 1 y 3 horas según tamaño y servicio. Te avisamos por WhatsApp cuando esté listo.', en: 'Between 1 and 3 hours depending on size and service. We message you when ready.' } },
