@@ -38,7 +38,9 @@ export function imagen(img, { t }, { clase = '', prioridad = false, sizes = '100
   const carga = prioridad ? 'fetchpriority="high"' : 'loading="lazy"';
   const srcset = img.srcset ? ` srcset="${esc(img.srcset)}" sizes="${esc(img.sizes || sizes)}"` : '';
   const dims = img.ancho && img.alto ? ` width="${img.ancho}" height="${img.alto}"` : '';
-  return `<img class="${clase}" src="${esc(img.src)}"${srcset} alt="${esc(t(img.alt) || '')}"${dims} ${carga} decoding="async">`;
+  // posicion: punto focal al recortar con object-fit, ej. '50% 25%' para no cortar caras.
+  const pos = img.posicion ? ` style="object-position:${esc(img.posicion)}"` : '';
+  return `<img class="${clase}" src="${esc(img.src)}"${srcset} alt="${esc(t(img.alt) || '')}"${dims}${pos} ${carga} decoding="async">`;
 }
 
 /** Envoltorio común de una sección. */

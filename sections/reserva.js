@@ -2,7 +2,7 @@
 // y salida a WhatsApp (wa.me con el mensaje escrito) o a correo (mailto).
 //
 // datos: {
-//   salida: 'whatsapp' | 'mailto', boton, asunto, mensaje?, whatsapp?, email?,
+//   salida: 'whatsapp' | 'mailto', boton, asunto, saludo?, mensaje?, whatsapp?, email?,
 //   campos: [{ id, tipo: 'texto'|'telefono'|'email'|'select'|'fecha'|'hora'|'textarea',
 //              label, requerido?, ayuda?, placeholder?, opciones?: 'servicios' | [...], min? }]
 // }
@@ -230,7 +230,8 @@ export function construirEnlace(d, form, { t, cfg, lang }) {
     valores[c.id] = v;
     if (v) lineas.push(`• ${t(c.label)}: ${v}`);
   }
-  const intro = lang === 'es' ? `Hola ${n.nombre}, quiero hacer una reserva:` : `Hi ${n.nombre}, I would like to book:`;
+  const intro = d.saludo ? plantilla(t(d.saludo), valores)
+    : lang === 'es' ? `Hola ${n.nombre}, quiero hacer una reserva:` : `Hi ${n.nombre}, I would like to book:`;
   const mensaje = d.mensaje ? plantilla(t(d.mensaje), valores) : `${intro}\n${lineas.join('\n')}`;
   if (d.salida === 'mailto') {
     const asunto = t(d.asunto) || `${n.nombre} — ${lang === 'es' ? 'Solicitud desde la web' : 'Website request'}`;

@@ -5,12 +5,19 @@ import { boton } from '../core/bloques.js';
 
 const CON_MENU = ['servicios', 'galeria', 'equipo', 'testimonios', 'horario', 'faq'];
 
+// En pantallas chicas el botón "Reservar" del encabezado se oculta: lo agregamos al menú.
+function reservaMovil({ secciones, t, ui }) {
+  const r = secciones.find((s) => s.tipo === 'reserva');
+  return r && !r.menu ? [`<li class="solo-movil"><a href="#${esc(r.id)}">${esc(ui.menuSecciones.reserva)}</a></li>`] : [];
+}
+
 export function render(_d, ctx) {
   const { cfg, t, ui, lang } = ctx;
   const n = cfg.negocio;
   const enlaces = ctx.secciones
     .filter((s) => s.menu !== false && (s.menu || CON_MENU.includes(s.tipo)))
     .map((s) => `<li><a href="#${esc(s.id)}">${esc(t(s.menu) || ui.menuSecciones[s.tipo] || s.tipo)}</a></li>`)
+    .concat(reservaMovil(ctx))
     .join('');
   const idiomas = cfg.idiomas?.length > 1
     ? `<div class="idiomas" role="group" aria-label="${esc(ui.idioma)}">${cfg.idiomas

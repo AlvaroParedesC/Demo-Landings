@@ -158,7 +158,7 @@ main:focus { outline: none; }
 }
 .idiomas__btn[aria-pressed="true"] { background: var(--c-texto); color: var(--c-fondo); }
 .encabezado .btn { display: none; }
-@media (min-width: 30em) { .encabezado .btn { display: inline-flex; } }
+@media (min-width: 30em) { .encabezado .btn { display: inline-flex; } .nav__lista .solo-movil { display: none; } }
 @media (min-width: 62em) {
   .nav { order: 0; }
   .nav__toggle { display: none; }

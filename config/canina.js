@@ -85,6 +85,7 @@ export default {
           src: 'assets/canina/hero.webp',
           srcset: 'assets/canina/hero-800.webp 800w, assets/canina/hero.webp 1400w',
           ancho: 1400, alto: 1050,
+          posicion: '50% 30%',
           alt: { es: 'Perro blanco recién peinado con pañuelo celeste y corbata', en: 'Freshly groomed white dog wearing a blue bandana and tie' },
         },
         botones: [

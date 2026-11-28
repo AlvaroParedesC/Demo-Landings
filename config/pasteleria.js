@@ -159,6 +159,7 @@ export default {
         titulo: { es: 'Encarga tu torta', en: 'Order your cake' },
         intro: { es: 'Encargos con al menos 2 días de anticipación. Te confirmamos por WhatsApp con el valor final y el abono.', en: 'Orders need at least 2 days notice. We confirm the final price and deposit on WhatsApp.' },
         salida: 'whatsapp',
+        saludo: { es: 'Hola {negocio}, quiero hacer un encargo:', en: 'Hi {negocio}, I would like to place an order:' },
         boton: { es: 'Enviar encargo por WhatsApp', en: 'Send order via WhatsApp' },
         campos: [
           { id: 'nombre', tipo: 'texto', label: { es: 'Nombre', en: 'Name' }, requerido: true, min: 2 },

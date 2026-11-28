@@ -155,6 +155,7 @@ export default {
         intro: 'Cuéntanos qué le pasa al auto. Se abrirá tu correo con la solicitud lista para enviar y te respondemos el mismo día hábil.',
         salida: 'mailto',
         asunto: 'Solicitud de presupuesto desde la web',
+        saludo: 'Hola {negocio}, quiero pedir un presupuesto:',
         boton: 'Enviar por correo',
         campos: [
           { id: 'nombre', tipo: 'texto', label: 'Nombre', requerido: true, min: 2 },
