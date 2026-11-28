@@ -22,6 +22,18 @@ python3 -m http.server 8000
 
 Abre <http://localhost:8000>. Para ver otro rubro: <http://localhost:8000/?rubro=taller>.
 
+**Mientras desarrollas, mejor usa el servidor incluido** (también sin dependencias):
+
+```bash
+python3 servidor.py          # http://localhost:8000
+```
+
+Hace lo mismo que `http.server`, pero sin caché (después de editar un `.js` no verás módulos
+viejos mezclados con nuevos, lo que con `http.server` exige recargar con Cmd/Ctrl+Shift+R) y
+con una cola de conexiones más grande: la página pide ~25 módulos en paralelo y `http.server`
+solo acepta 5 conexiones en espera, lo que a veces demora la primera carga varios segundos.
+Ninguno de los dos problemas ocurre en los hostings de producción.
+
 ## Cambiar de preset
 
 | Rubro | Clave | Estilo |
@@ -42,10 +54,12 @@ Todos los negocios, direcciones, teléfonos y personas de los presets son **inve
 ## Crear un cliente nuevo en 5 pasos
 
 1. **Copia la plantilla:** `config/_plantilla.js` → `config/mi-cliente.js`. Viene comentada campo por campo. También puedes partir de un preset del mismo rubro.
-2. **Regístralo** en `config/index.js`, deja solo esa entrada y ponla como `rubroPorDefecto`:
+2. **Regístralo** en `config/index.js`, deja solo esa entrada y ponla como `rubroPorDefecto`.
+   En `index.html`, deja también solo su `<link rel="modulepreload" href="config/mi-cliente.js">`.
    ```js
+   import miCliente from './mi-cliente.js';
    export const rubros = {
-     'mi-cliente': { etiqueta: { es: 'Mi Cliente' }, cargar: () => import('./mi-cliente.js') },
+     'mi-cliente': { etiqueta: { es: 'Mi Cliente' }, config: miCliente },
    };
    export const rubroPorDefecto = 'mi-cliente';
    ```
@@ -93,6 +107,7 @@ Lighthouse (Chrome DevTools → pestaña *Lighthouse* → *Mobile*).
 
 ```
 index.html          esqueleto mínimo + precarga de módulos
+servidor.py         servidor local de desarrollo sin caché (opcional)
 styles.css          estilos mobile-first, todo con variables CSS
 main.js             motor: carga config → tema → SEO → secciones
 core/

@@ -2,7 +2,8 @@
 //  PLANTILLA DE CLIENTE — punto de partida para cada negocio nuevo
 // -----------------------------------------------------------------------------
 //  1. Copia este archivo:      config/_plantilla.js  →  config/mi-cliente.js
-//  2. Regístralo en config/index.js y ponlo como rubroPorDefecto.
+//  2. Regístralo en config/index.js (import + entrada en rubros) y ponlo como rubroPorDefecto;
+//     en index.html deja solo su <link rel="modulepreload" href="config/mi-cliente.js">.
 //  3. Completa los campos, cambia las imágenes en assets/mi-cliente/ y listo.
 //
 //  TEXTOS: cualquier texto visible acepta un string ('Hola') o un objeto por

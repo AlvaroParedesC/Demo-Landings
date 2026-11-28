@@ -25,11 +25,10 @@ const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
 const estado = { clave: null, cfg: null, lang: null };
 
-async function cargar(clave) {
+function cargar(clave) {
   const valida = rubros[clave] ? clave : rubroPorDefecto;
-  const mod = await rubros[valida].cargar();
   estado.clave = valida;
-  estado.cfg = mod.default;
+  estado.cfg = rubros[valida].config;
 }
 
 /** Secciones que efectivamente se muestran: activas, de un tipo conocido y con id único. */
@@ -104,8 +103,8 @@ function cambiarIdioma(lang) {
   app.querySelector(`[data-idioma="${lang}"]`)?.focus();
 }
 
-async function cambiarRubro(clave) {
-  await cargar(clave);
+function cambiarRubro(clave) {
+  cargar(clave);
   estado.lang = elegirIdioma(estado.cfg.idiomas);
   actualizarURL('rubro', clave === rubroPorDefecto ? '' : clave);
   render();
@@ -115,7 +114,7 @@ async function cambiarRubro(clave) {
 async function iniciar() {
   const pre = app.dataset.prerender; // "clave|lang" si el HTML fue exportado
   const [preClave, preLang] = (pre || '').split('|');
-  await cargar(params.get('rubro') || preClave || rubroPorDefecto);
+  cargar(params.get('rubro') || preClave || rubroPorDefecto);
   estado.lang = elegirIdioma(estado.cfg.idiomas);
   render({ prerenderizado: Boolean(pre) && preClave === estado.clave && preLang === estado.lang });
   app.removeAttribute('aria-busy');
