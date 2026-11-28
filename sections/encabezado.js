@@ -6,7 +6,7 @@ import { boton } from '../core/bloques.js';
 const CON_MENU = ['servicios', 'galeria', 'equipo', 'testimonios', 'horario', 'faq'];
 
 // En pantallas chicas el botón "Reservar" del encabezado se oculta: lo agregamos al menú.
-function reservaMovil({ secciones, t, ui }) {
+function reservaMovil({ secciones, ui }) {
   const r = secciones.find((s) => s.tipo === 'reserva');
   return r && !r.menu ? [`<li class="solo-movil"><a href="#${esc(r.id)}">${esc(ui.menuSecciones.reserva)}</a></li>`] : [];
 }
