@@ -9,11 +9,11 @@ export function render(d, ctx) {
   const { t, ui, id, demo } = ctx;
   const items = d.items.map((x) => {
     const n = Math.max(0, Math.min(5, x.estrellas || 0));
-    return `<li class="tarjeta testimonio">
+    return `<li class="testimonio">
       ${demo ? `<span class="insignia">${esc(ui.ejemplo)}</span>` : ''}
       ${n ? `<p class="testimonio__estrellas" role="img" aria-label="${n} / 5">${icono('estrella').repeat(n)}</p>` : ''}
       <blockquote class="testimonio__texto"><p>${esc(t(x.texto))}</p></blockquote>
-      <p class="testimonio__autor"><strong>${esc(x.autor)}</strong>${x.detalle ? ` · ${esc(t(x.detalle))}` : ''}</p>
+      <p class="testimonio__autor"><strong>${esc(x.autor)}</strong>${x.detalle ? `, ${esc(t(x.detalle))}` : ''}</p>
     </li>`;
   }).join('');
   return seccion(

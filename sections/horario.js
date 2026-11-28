@@ -16,16 +16,16 @@ export function estadoAhora(cfg, ui) {
   const cerradoHoy = (cfg.agenda?.diasCerrados || []).includes(iso);
   const hoy = cerradoHoy ? [] : horario[CLAVES_DIA[dia]] || [];
   const rango = hoy.find(([a, c]) => minutos >= aMinutos(a) && minutos < aMinutos(c));
-  if (rango) return { abierto: true, texto: `${ui.abierto} · ${plantilla(ui.cierraA, { h: rango[1] })}` };
+  if (rango) return { abierto: true, texto: `${ui.abierto}. ${plantilla(ui.cierraA, { h: rango[1] })}.` };
   // Próxima apertura: hoy más tarde o los próximos 7 días.
   const masTarde = hoy.find(([a]) => aMinutos(a) > minutos);
-  if (masTarde) return { abierto: false, texto: `${ui.cerradoAhora} · ${plantilla(ui.abreA, { dia: ui.hoy, h: masTarde[0] })}` };
+  if (masTarde) return { abierto: false, texto: `${ui.cerradoAhora}. ${plantilla(ui.abreA, { dia: ui.hoy, h: masTarde[0] })}.` };
   for (let k = 1; k <= 7; k++) {
     const d = (dia + k) % 7;
     const r = horario[CLAVES_DIA[d]];
     if (r?.length) {
       const nombre = k === 1 ? ui.manana : plantilla(ui.elDia, { dia: ui.diasFrase[d] });
-      return { abierto: false, texto: `${ui.cerradoAhora} · ${plantilla(ui.abreA, { dia: nombre, h: r[0][0] })}` };
+      return { abierto: false, texto: `${ui.cerradoAhora}. ${plantilla(ui.abreA, { dia: nombre, h: r[0][0] })}.` };
     }
   }
   return { abierto: false, texto: ui.cerradoAhora };
@@ -45,7 +45,7 @@ export function render(d, ctx) {
   const hoy = ahoraEn(cfg.agenda?.zonaHoraria).dia;
   const filas = ORDEN.map((i) => {
     const r = horario[CLAVES_DIA[i]];
-    const horas = r?.length ? r.map(([a, c]) => `${a}–${c}`).join(' · ') : ui.cerrado;
+    const horas = r?.length ? r.map(([a, c]) => `${a}–${c}`).join(` ${ui.y} `) : ui.cerrado;
     return `<tr${i === hoy ? ' class="es-hoy" aria-current="date"' : ''}><th scope="row">${esc(ui.dias[i])}</th><td>${esc(horas)}</td></tr>`;
   }).join('');
   const est = estadoAhora(cfg, ui);

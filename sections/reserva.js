@@ -58,7 +58,7 @@ function opcionesSelect(c, ctx) {
     ops = items.map((s) => {
       const nombre = t(s.nombre);
       const precio = s.precio || s.precioDesde;
-      return { valor: nombre, texto: precio ? `${nombre} · ${s.precioDesde ? `${ui.desde} ` : ''}${formatoCLP(precio)}` : nombre };
+      return { valor: nombre, texto: precio ? `${nombre} (${s.precioDesde ? `${ui.desde} ` : ''}${formatoCLP(precio)})` : nombre };
     });
   }
   return [`<option value="">${esc(ui.elegir)}</option>`]

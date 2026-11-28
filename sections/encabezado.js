@@ -32,7 +32,7 @@ export function render(_d, ctx) {
   return `<header class="encabezado">
     <div class="contenedor encabezado__fila">
       <a class="marca" href="#inicio">
-        ${n.logo ? `<img class="marca__logo" src="${esc(n.logo)}" alt="" width="36" height="36">` : `<span class="marca__ico">${icono(cfg.tema?.iconoMarca || 'brillo')}</span>`}
+        ${n.logo ? `<img class="marca__logo" src="${esc(n.logo)}" alt="" width="36" height="36">` : ''}
         <span class="marca__nombre">${esc(n.nombre)}</span>
       </a>
       <nav class="nav" aria-label="${esc(ui.navegacion)}">
